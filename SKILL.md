@@ -26,26 +26,34 @@ Mac / Linux `bash "SKILL_DIR/install.sh"` · Windows `powershell -ExecutionPolic
   > 2. **Everybody HAS something** (I design it): a dragon · a robot · a pet monster
   > 3. **Everybody WEARS something** (I design it): a superhero cape · a mask · a crown
   >
-  > The left-out kid has their own thing (basketball, running, singing, chess…) and wins with it. Told by a girl or a boy.
+  > The left-out kid has their own thing (basketball, a secret, a hidden talent…): they win with it, find out why they were
+  > left out, or save the town with it. Funny, with a twist at the end. Told by a girl or a boy.
   > Pick 1, 2 or 3, or give me your own sentence.
 - The user gave a rule («In this town, everybody … except me»): use it, go to step 3, ask nothing.
 - The user gave no rule («make me a short»): show 3 ideas, one of each kind in the menu above (does, has, wears), as a
-  short numbered list, one line each (the rule, the hero's thing, the twist in a few words). Build each on a card of
+  short numbered list, one line each (the rule, the hero's thing, the twist in a few words), each in a different shape
+  (STORY.md: `mystery`, `backfire`, `grind`). Build each on a card of
   that kind in `SKILL_DIR/recipe/CARDS.md` (skeletons of viral shorts, 1M+ views): same shape, new names, new details,
   new lines. Then wait for their pick («2»). «You choose» = pick yourself, for variety: run `date +%S` and use
   (seconds ÷ 20, rounded down) to take the kind (0 does, 1 has, 2 wears).
-- «Make me 3 / 5 videos»: different town habits and different hero things for each, one after the other.
+- «Make me 3 / 5 videos»: different town habits, hero things and shapes for each, one after the other.
 
 ## 3. Write the story
-Read `SKILL_DIR/recipe/STORY.md` once: the beat table, the 12 checks, and what the town can draw.
+Read `SKILL_DIR/recipe/STORY.md` once: the 3 shapes, the punch rules, the 13 checks, and what the town can draw.
+Pick the shape that fits the rule (`"shape"` in story.json; a HAS or WEARS rule is usually `mystery`). Read the
+CARDS.md cards listed for that shape: take their mechanism, never their lines, names or gags.
 Write `story.json` in the user's current folder. Every thing a line names must be drawable: a role, a place or an action
 from STORY.md, or a piece you design. If the story needs something the town can't draw (an egg, a dragon, a giant cake),
 design it as a piece (STORY.md, «design it as a piece»), run `TOWN pieces story.json`, open the sheet, and fix the parts
 once if a piece doesn't read as the thing in two seconds. The same goes when the user asks to add something.
 
-## 4. Check it
-Run `TOWN check story.json`. It must say `PASS` (11 or 12 of 12). On FAIL, rewrite only the lines it names, save, and
+## 4. Check it, then make it punchier
+Run `TOWN check story.json`. It must say `PASS` (12 or 13 of 13). On FAIL, rewrite only the lines it names, save, and
 check again (up to 3 times).
+Then the punch pass, once: read the story out loud in your head as a 10-year-old would hear it. Mark the 5 flattest
+lines (no picture, no joke, no clue, no surprise) and rewrite each: a sharper detail, a deadpan topper, a line for
+someone else to say, or cut it. Is there a laugh in the first 10 seconds? Would a kid guess the ending at line 5? If
+yes, change the ending. Check again.
 
 ## 5. Draft the shots
 Read `SKILL_DIR/recipe/SHOTS.md` once (the director's card: every field, what fails, how to fix it).

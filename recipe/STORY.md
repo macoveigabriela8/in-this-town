@@ -1,10 +1,76 @@
 # The story recipe: «In this town, everybody X except me»
 
-Measured on the 12 biggest "In This Town" shorts (2.0M to 36.7M views): every one is narrated by a kid, opens with the
-rule in the first second, cuts every 1.5 s, runs 75-170 s, and follows the same shape. The `check` command scores your
-story on the 12 checks below. Below 11 = rewrite before drawing.
+Measured on 17 viral «everybody … except me» shorts (1.0M-8.5M views, skeletons in `recipe/CARDS.md`) and the 12
+biggest "In This Town" shorts (2.0M-36.7M views): a kid tells it, the rule comes in the first second, a cut every
+1.5 s, 75-170 s. They do not share one formula. What they share: they are PUNCHY (a joke lands every 3-4 lines), the
+town is a real WORLD with its own rules, other people TALK, and the ending ANSWERS the except-me. `check` scores your
+story on the 13 checks below. Below 12 = rewrite before drawing.
 
-## The shape (in order)
+## 1. Pick the shape (`"shape"` in story.json)
+Three shapes cover the 17. Pick the one that fits the rule. Making several stories: change the shape each time.
+
+| Shape | The story | Fits | Cards |
+|-------|-----------|------|-------|
+| `mystery` | Why not me? The world, the hero left out, clues, the town in danger, then the reveal: why the hero was the exception all along. | HAS and WEARS rules (a companion, a power, a costume), any rule with a «why». The 4 biggest shorts. | 1, 2, 3, 4, 7, 10, 12 |
+| `backfire` | The town's own thing turns on it (everybody gets sick, stuck, frozen by it) and only the hero's difference can save it. | DOES rules with a cost (junk food, phones, sleeping all day). | 6, 11 |
+| `grind` | The hero trains alone, the town laughs, the big event, the win, the town copies the hero. | DOES rules where the hero has a sport or a talent. | 5, 8, 9, 13 |
+
+**`mystery`, beat by beat:** `hook` · `rule` ×2-3 (the ritual: when and how you get it; the kinds; the price) ·
+`example` ×3-4 · the hero's lack and what it costs every day (`alone`, with toppers) · `nickname` (the bully, and one
+cruel act) · `line` ×2 (the bully, a grown-up) · `plant` ×2 (an odd detail near the hero; an old saying) · `cast` (the
+ally who stays) · `crisis` ×3-5 (the town's own thing fails, the danger grows, the hero is alone in it) · `reveal` ×2-3
+(the plants explain it: why the hero) · `flip` (the town after; the bully's small comeuppance) · `twist` (the last
+line bends the first).
+
+**`backfire`, beat by beat:** `hook` · `rule` ×2 · `example` ×3-4 · `alone` / `habit` (the hero's own odd thing) ·
+`nickname` + `line` (the bully) · `plant` (the ally's promise, the hero's habit) · `crisis` ×3 (the town's thing makes
+everyone sick, stuck or scared) · `line` (the hero offers the fix; the town says no) · `turn` (the ally tries it first:
+the plant paid) · `win` / `flip` (the town changes) · `twist` (one person still does the old thing, a callback).
+
+**`grind`, beat by beat:** the 20 beats in the table right after the 13 checks.
+
+## 2. Make it punchy (every shape: the 17 do all of these)
+The examples below show the technique, in their own topics. Never put them in a story.
+1. **The rule is a world.** Not one line: the ritual (when and how you get it), the kinds or levels, what it does in
+   everyday life, and its price or the one thing nobody may do. 2-3 `rule` lines.
+2. **The except-me hurts every day.** Two quick daily costs, each landed by a topper («Every kid's robot does their
+   homework. I do mine. With a pencil.»).
+3. **Setup, then topper.** Every 3-4 lines, a normal line is followed by a short deadpan one (2-6 words) that lands it
+   with a new fact: «The mayor's robot gives all his speeches. Nobody noticed for a year.» Never «lol» or «so funny».
+4. **Lists of three, the wildest last.** Three people living the rule, then «Even …» with the most absurd one
+   («Even the goldfish has a tiny one.»).
+5. **A bully with one cruel act, an ally who stays.** The bully does one mean thing you can picture (fills my locker
+   with dead batteries). The ally has everything but still sticks with the hero, and it pays off later.
+6. **Other voices.** 3+ short lines said by the cast, with `"who"`: the bully's insult, a grown-up's one-liner («No
+   robot, no recess.»), the ally. Under 10 words each.
+7. **Plants.** 2-3 small odd details early (`plant`): the rusty robot in the junkyard that turns its head when I walk
+   by, grandma's old saying. The ending explains every one, with the same key word.
+8. **Trouble grows out of the rule.** The town's own thing turns on it (on the same night every robot freezes). Not a
+   random disaster, and not always «we were losing the big game».
+9. **The ending answers the except-me** (mystery: the reason; backfire: the hero's difference saves them; grind: the
+   habit wins), and the bully gets a small funny comeuppance.
+10. **The last line bends the first** («Everybody has a robot. Mine was in the attic.»), or calls back a silly early
+    detail.
+11. **Never the same ending twice.** «While you were X, I was Y» and «now the whole town copies me» belong to `grind`
+    only: a `mystery` or `backfire` story ends its own way.
+
+## 3. The 13 checks (`check` measures these)
+1. Line 1 = «In this town, everybody … except me.» (≤ 15 words)
+2. The rule is a world: 2+ `rule` lines in the first third
+3. 3+ `example` lines with everyday roles (3+ different roles)
+4. A nickname (`hero.nickname`) used in a line, story told as «I»
+5. 2-4 named cast, at least one family member, each name said
+6. A `plant` (or `habit`) in the first half whose key word comes back in the last 40%
+7. 3+ specific numbers
+8. Trouble: a `crisis` in the second half (`grind` also needs the `event`)
+9. Other voices: 3+ lines with `"who"`, under 12 words each
+10. Jokes: deadpan toppers (a line of 2-6 words right after a longer one), about 1 in every 5 lines
+11. A line that comes back (an old saying, a catch) or a countdown
+12. The ending: `grind` = `flip` lines after the `win`; `mystery` / `backfire` = a `reveal` in the last 40% (and no
+    «While you were…»)
+13. The last line calls back an early detail or bends the first line
+
+### The `grind` shape, beat by beat
 | # | Beat | What happens | Lines |
 |---|------|--------------|-------|
 | 1 | `hook` | «In this town, everybody <X>, except me.» Exactly this, ≤ 15 words. | 1 |
@@ -21,28 +87,14 @@ story on the 12 checks below. Below 11 = rewrite before drawing.
 | 12 | `laugh` | The crowd laughs at the hero (use the nickname). | 1 |
 | 13 | `crisis` | It goes wrong for the town: losing «four to zero», someone in trouble. | 1-2 |
 | 14 | `turn` | «That's when I realized …» the way out = the habit from beat 8 (use the same key word). | 1-2 |
-| 15 | `win` | The hero wins, with a number («Five goals, all by myself»). The catch sound can return here. | 1-2 |
-| 16 | `silence` | «The whole crowd went silent.» | 1 |
+| 15 | `win` | The hero wins, with a number («Five goals in ten minutes»). The catch sound can return here. | 1-2 |
+| 16 | `silence` | The crowd goes quiet, in your own words («Nobody in the stands made a sound.»). | 1 |
 | 17 | `line` | Someone asks how (add `"who": "<name>"`, they speak it in their own voice). | 1 |
 | 18 | `answer` | The hero's line: «While you were <X>-ing, I was <hero's thing>.» | 1 |
 | 19 | `flip` | The town flips: now everybody does the hero's thing (name the cast doing it). | 2-3 |
 | 20 | `twist` | The last line is a joke that calls back a silly detail from the first examples (same key word). | 1 |
 
 Optional last beat `outro`: «Like and subscribe, or …» + a joke threat.
-
-## The 12 checks (`check` measures these)
-1. Line 1 = «In this town, everybody … except me.» (≤ 15 words)
-2. A `rule` line in the first ~60 words (how it works / what it costs)
-3. 4+ `example` lines with everyday roles (3+ different roles)
-4. A nickname (`hero.nickname`) used in a line, story told as «I»
-5. 2-4 named cast, at least one family member (sister, grandma, mom, a pet), each name said
-6. A `habit` in the first half whose key word comes back in the `turn` or `win`
-7. 3+ specific numbers
-8. An `event` + a `laugh` or `crisis`
-9. «That's when I realized / knew / saw …»
-10. A repeated line (the `catch`) or a countdown
-11. `flip` lines after the win
-12. The last line (`twist`) repeats a key word from the first 40%
 
 ## Write it to be SAID (the voice follows your punctuation and the beat)
 The narrator, in every story: the liveliest free voice (a girl hero = Kokoro `af_heart`; a boy hero = `am_liam`). Each
@@ -51,7 +103,7 @@ faster and louder, its last word the loudest. So write the catch short (3-6 word
 («Left foot. Right foot. Don't stop.»).
 The skill gives every beat its own delivery: fast and bright for the town, the montage, the win and the flip; slower
 and lower for the nickname, the night alone and the turn; a breath before «That's when I realized…» and before the
-last joke; quiet for «The whole crowd went silent». Names, numbers and the nickname get a little extra push.
+last joke; quiet for the silent crowd. Names, numbers and the nickname get a little extra push.
 Help it with the writing:
 - End the exciting lines with «!» (the win, the flip, the wildest town example). Never more than one «!» per line.
 - Real questions end with «?» («How did you do that?»), they are said with more room.
@@ -60,9 +112,11 @@ Help it with the writing:
 - Talk like a kid to a friend: «So yeah.» «Like, every night.» «I'm not kidding.» once or twice, not every line.
 
 ## Style
-- A kid talking fast to a friend. Short sentences, 4-14 words. 300-480 words in total (75-120 s). 28-40 lines.
+- A kid talking fast to a friend. Short sentences, 4-14 words. 300-480 words in total (75-120 s). 32-45 lines (short toppers add lines, not words).
 - Concrete and drawable beats clever: «grandma has two controllers, one for each hand» > «grandma loves games».
 - Specific numbers: level 300, 100 kicks a night, four to zero.
+- Fresh names every story, never the first ones that come to mind (Brody, Tyler, Kevin, June, Nora…): different first
+  letters, easy to say fast. The hero's thing changes too: not singing every time.
 - No brand names (no Roblox, Robux, game or app names), nothing mean about real people.
 - No sound-word lines («Tap. Tap. Tap.», «Swish swish swish»): a synthetic voice makes them sound bad. The real sounds
   play on the action by themselves. 11 of the 17 viral shorts in CARDS.md, including the 4 biggest, have none.
@@ -121,25 +175,28 @@ With pieces, `town_does` can also be `companion` (everybody HAS one) or `costume
 ```json
 {
   "title": "Everybody games all night except me",
+  "shape": "grind",
   "rule": "In this town, everybody plays video games all night except me.",
   "town_does": "games",
   "hero": { "name": "Leo", "gender": "boy", "thing": "soccer", "nickname": "Grass Boy" },
-  "cast": [ { "name": "Kevin", "role": "best friend" }, { "name": "Mia", "role": "sister" }, { "name": "Grandma Rose", "role": "grandma" } ],
+  "cast": [ { "name": "Omar", "role": "best friend" }, { "name": "Mia", "role": "sister" }, { "name": "Grandma Rose", "role": "grandma" }, { "name": "Felix", "role": "neighbor" } ],
   "event": "the Summer Cup",
   "habit": "aiming at the same tiny dent in the garage door",
   "callback": "grandma's dog with the headset",
   "lines": [
     { "beat": "hook", "say": "In this town, everybody plays video games all night, except me." },
-    { "beat": "catch", "say": "Thump. Thump. Thump." },
+    { "beat": "catch", "say": "One more kick. Then one more." },
     { "beat": "rule", "say": "Every night at seven, every window in town turns blue." },
     { "beat": "example", "say": "The mailman plays while he delivers the mail." },
-    { "beat": "line", "who": "Kevin", "say": "Where did you learn that?" },
+    { "beat": "example", "say": "Wrong houses, every time." },
+    { "beat": "line", "who": "Felix", "say": "Hey Grass Boy, is your internet broken?" },
+    { "beat": "line", "who": "Omar", "say": "Where did you learn that?" },
     { "beat": "twist", "say": "And her dog? He's the best goalie in town. He still wears the headset." }
   ]
 }
 ```
-The full example (32 lines, scores 12/12): `recipe/examples/gamers.json`. It shows the SHAPE only. More proven shapes:
+The full example (a `grind` story, scores 13/13): `recipe/examples/gamers.json`. It shows the SHAPE and the punch only. More proven shapes:
 `recipe/CARDS.md` (skeletons of 17 viral «everybody … except me» shorts, 1M-8.5M views): retell one or mix their patterns. Write a NEW story for
-every rule: new town examples, new cast, new event name, new rival town, new habit, new montage details, new flip actions,
+every rule, in the shape that fits it (section 1): new town examples, new cast, new event name, new rival town, new habit, new montage details, new flip actions,
 new twist. Never reuse the example's lines or names (no Brickton, no «rain, snow, mosquitoes», no laps or push-ups,
 no «lay down in the goal»). `check` warns when a line repeats the example. `hero.gender`: boy or girl (sets the narrator's voice).

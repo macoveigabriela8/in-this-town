@@ -1,7 +1,8 @@
 # Story cards: 17 viral «everybody … except me» shorts
 
 These are the skeletons of 17 proven shorts (1.0M to 8.5M views): the rule, the hero's lack, how the town shows it, the turn, the ending.
-Pick a shape here before writing `story.json`, then build it with the 20 beats and 12 checks in `STORY.md`.
+Pick the cards of your shape (`STORY.md`, section 1: mystery, backfire or grind) before writing `story.json`, then build
+it with that shape's beats, the punch rules and the 13 checks in `STORY.md`.
 Never reuse their lines, names or exact gags: take the mechanism and invent everything the viewer sees and hears.
 Numbers: words come from the automatic captions (catch sounds included); words/min = words ÷ seconds × 60.
 

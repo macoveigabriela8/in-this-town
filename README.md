@@ -7,8 +7,10 @@ a kid tells it, a blocky 3D night town plays it out, short captions at the botto
 75-120 seconds, 1080x1920. About 10 minutes per video with the AI's look-and-fix pass. The voice, the 3D town and the filming run on your
 computer at no extra cost; the AI that writes and directs uses your AI app's plan (and the internet).
 
-- **A story test before anything is drawn.** 12 checks taken from the 12 biggest In This Town shorts (2M-37M views):
-  the hook, the town's examples, the nickname, the planted habit, the turn, the callback… A story needs 11 to be filmed.
+- **Three story shapes and a punch test before anything is drawn.** A mystery (why am I the exception?), a backfire
+  (the town's own thing goes wrong) or a grind (train, win, the town copies you). 13 checks taken from viral
+  «everybody … except me» shorts: the town as a world, other people talking, a joke every few lines, clues the ending
+  pays off, an ending that answers the «except me»… A story needs 12 to be filmed.
 - **A draft in seconds, then the AI's eyes.** The code drafts every shot from the story (words act: «laughed» turns the
   crowd, «rain» makes it rain, a name brings that person on screen) into `shots.json`, one line per shot. Numbered
   preview sheets show every shot; automatic checks flag bodies inside things, blocked or cut faces, captions on faces,
@@ -25,7 +27,8 @@ three kinds, each modelled on viral shorts of that kind:
 2. **Everybody HAS something**, designed by the AI from blocks: a dragon, a robot, a pet monster.
 3. **Everybody WEARS something**, designed the same way: a superhero cape, a mask, a crown.
 
-The left-out kid has their own thing (basketball, running, singing, chess…) and wins with it. Told by a girl or a boy.
+The left-out kid has their own thing (basketball, a secret, a hidden talent…): they win with it, find out why they were
+left out, or save the town with it. Funny, with a twist at the end. Told by a girl or a boy.
 
 ## Install
 1. Download the zip (on GitHub: **Code → Download ZIP**).

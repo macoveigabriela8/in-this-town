@@ -83,6 +83,8 @@ const FEEL = {
   hook:     { speed: 1.04, pitch: 1.03, gain: 1.1 },
   rule:     { speed: 1.06 },
   example:  { speed: 1.08, pitch: 1.02 },
+  plant:    { speed: 0.97, pitch: 0.98 },
+  reveal:   { speed: 0.92, gain: 1.1, before: 0.35 },
   cast:     { speed: 1.06, pitch: 1.01 },
   nickname: { speed: 0.97, pitch: 0.97, before: 0.15 },
   alone:    { speed: 0.95, pitch: 0.98 },
@@ -386,7 +388,7 @@ async function previewPieces(file) {
 
 const help = `in-this-town: make "In this town, everybody X except me" shorts.
   node town.mjs setup               one-time install
-  node town.mjs check story.json    the story gate (12 checks)
+  node town.mjs check story.json    the story gate (13 checks)
   node town.mjs pieces story.json  the story's own pieces, two views each
   node town.mjs shots story.json    the shot list (shots.json) + numbered preview sheets with flags
   node town.mjs look  story.json 4 9   fresh flags + 4 moments of shots 4 and 9 (after you edit them)

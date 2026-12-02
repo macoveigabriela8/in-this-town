@@ -1,5 +1,6 @@
 {
   "title": "Everybody games all night except me",
+  "shape": "grind",
   "rule": "In this town, everybody plays video games all night except me.",
   "town_does": "games",
   "hero": {
@@ -10,7 +11,7 @@
   },
   "cast": [
     {
-      "name": "Kevin",
+      "name": "Omar",
       "role": "best friend"
     },
     {
@@ -20,6 +21,10 @@
     {
       "name": "Grandma Rose",
       "role": "grandma"
+    },
+    {
+      "name": "Felix",
+      "role": "neighbor"
     }
   ],
   "event": "the Summer Cup",
@@ -48,11 +53,15 @@
     },
     {
       "beat": "example",
+      "say": "Wrong houses, every time."
+    },
+    {
+      "beat": "example",
       "say": "The mayor holds town meetings inside a racing game."
     },
     {
       "beat": "example",
-      "say": "At school, our teacher gives extra points for high scores."
+      "say": "He crashes into every speech."
     },
     {
       "beat": "example",
@@ -64,15 +73,32 @@
     },
     {
       "beat": "cast",
-      "say": "My best friend Kevin is level three hundred. He hasn't blinked since Tuesday."
+      "say": "Omar, my best friend, is level three hundred."
+    },
+    {
+      "beat": "cast",
+      "say": "He hasn't blinked since Tuesday."
     },
     {
       "beat": "cast",
       "say": "My sister Mia hasn't seen the sun in three weeks."
     },
     {
+      "beat": "cast",
+      "say": "She thinks it's a rumor."
+    },
+    {
+      "beat": "cast",
+      "say": "Felix from next door runs the biggest team in town."
+    },
+    {
       "beat": "nickname",
-      "say": "They call me Grass Boy, because I'm the only kid who plays outside."
+      "say": "He named me Grass Boy, because I'm the only kid who plays outside."
+    },
+    {
+      "beat": "line",
+      "who": "Felix",
+      "say": "Hey Grass Boy, your graphics look terrible."
     },
     {
       "beat": "alone",
@@ -91,16 +117,21 @@
       "say": "Rain. Snow. Mosquitoes. One hundred kicks a night, day after day."
     },
     {
-      "beat": "event",
-      "say": "Then came the Summer Cup. Our town against Brickton."
+      "beat": "line",
+      "who": "Grandma Rose",
+      "say": "Sweetie, come inside. Outside has no save button."
     },
     {
       "beat": "event",
-      "say": "Everybody showed up holding their controllers, like the game had a pause button."
+      "say": "Then the Summer Cup came to town. Us against Brickton."
+    },
+    {
+      "beat": "event",
+      "say": "The fans brought their controllers, in case the game had a pause button."
     },
     {
       "beat": "laugh",
-      "say": "When I walked onto the field, the whole crowd laughed. Grass Boy!"
+      "say": "I stepped onto the grass and two thousand people laughed. Grass Boy!"
     },
     {
       "beat": "crisis",
@@ -108,7 +139,11 @@
     },
     {
       "beat": "crisis",
-      "say": "Kevin was so tired, he lay down in the goal."
+      "say": "Omar was so tired, he lay down in the goal."
+    },
+    {
+      "beat": "crisis",
+      "say": "He called it a save."
     },
     {
       "beat": "turn",
@@ -120,40 +155,49 @@
     },
     {
       "beat": "win",
-      "say": "Thump. Goal. Thump. Goal."
+      "say": "I kicked it at the corner, right where the dent would be. Goal."
     },
     {
       "beat": "win",
-      "say": "Thump, thump, thump. Five goals, all by myself."
+      "say": "Then four more. Five goals, and nobody passed to me once!"
     },
     {
       "beat": "silence",
-      "say": "The whole crowd went silent."
+      "say": "Nobody in the stands made a sound."
     },
     {
       "beat": "line",
-      "say": "Where did you learn that?",
-      "who": "Kevin"
+      "who": "Omar",
+      "say": "Where did you learn that?"
     },
     {
       "beat": "answer",
-      "say": "While you were gaming, I was kicking a garage."
+      "say": "You were gaming. I was kicking a garage."
+    },
+    {
+      "beat": "line",
+      "who": "Felix",
+      "say": "Can you teach me?"
     },
     {
       "beat": "flip",
-      "say": "The next night, every window in town was dark."
+      "say": "The next night, not one window in town was blue."
     },
     {
       "beat": "flip",
-      "say": "Kevin was kicking a ball against his garage. Mia was running laps around the block."
+      "say": "Omar taped a target to his garage. Mia ran laps around the block."
     },
     {
       "beat": "flip",
-      "say": "Grandma was doing push ups."
+      "say": "Grandma was jogging in her slippers."
     },
     {
       "beat": "twist",
-      "say": "And her dog? He's the best goalie in town. He still wears the headset."
+      "say": "And her dog? He's the best goalie in town."
+    },
+    {
+      "beat": "twist",
+      "say": "He still wears the headset."
     }
   ]
 }
