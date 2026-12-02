@@ -349,6 +349,8 @@ async function make(file) {
   const final = path.join(outDir, `${slug(story.title || story.rule)}.mp4`);
   await run(ffmpeg, ["-y", "-loglevel", "error", "-i", silent, "-i", mixWav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final]);
   fs.rmSync(silent, { force: true });
+  // the working sound files are inside the MP4 now: remove them (about 60 MB per video); the voice stays for a re-mix check
+  for (const f of ["bed.wav", "bed.music.wav", "bed.sfx.wav", "mix.wav"]) fs.rmSync(path.join(outDir, f), { force: true });
   const { inspectAndSheets } = await import("./lib/render.mjs");
   const finals = blockSheets(doc, plan, path.join(outDir, "sheets"), "final");
   await inspectAndSheets(plan, { inspect: false, sheets: finals });

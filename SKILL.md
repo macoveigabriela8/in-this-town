@@ -20,14 +20,20 @@ If there is no Node at all, run the installer from SKILL_DIR, it brings its own 
 Mac / Linux `bash "SKILL_DIR/install.sh"` · Windows `powershell -ExecutionPolicy Bypass -File "SKILL_DIR\install.ps1"`.
 
 ## 2. Pick the story
+- The user asks what it can make («what kinds of stories?», «what can you do?»): show this menu as it is, then wait.
+  > **I make «In this town, everybody ___ except me» shorts:** a kid tells it, a blocky 3D town plays it, 75-120 s. Three kinds:
+  > 1. **Everybody DOES something:** throws parties · plays video games · stares at phones · watches TV · sleeps all day · eats junk food
+  > 2. **Everybody HAS something** (I design it): a dragon · a robot · a pet monster
+  > 3. **Everybody WEARS something** (I design it): a superhero cape · a mask · a crown
+  >
+  > The left-out kid has their own thing (basketball, running, singing, chess…) and wins with it. Told by a girl or a boy.
+  > Pick 1, 2 or 3, or give me your own sentence.
 - The user gave a rule («In this town, everybody … except me»): use it, go to step 3, ask nothing.
-- The user gave no rule («make me a short»): show 3 ideas as a short numbered list, one line each
-  (the rule, the hero's thing, the twist in a few words):
-  1. **A proven one**: pick a card from `SKILL_DIR/recipe/CARDS.md` (skeletons of viral shorts, 1M+ views) whose rule
-     kind the town can draw, and retell it: same shape, new names, new details, new lines.
-  2. and 3. **Two new ones**, built on the patterns at the end of CARDS.md, with different town habits from STORY.md.
-  Then wait for their pick («2»). «You choose» = pick yourself, for variety: run `date +%S` and use (seconds ÷ 10,
-  rounded down) to take the town habit from STORY.md's list in order (0 party … 5 candy).
+- The user gave no rule («make me a short»): show 3 ideas, one of each kind in the menu above (does, has, wears), as a
+  short numbered list, one line each (the rule, the hero's thing, the twist in a few words). Build each on a card of
+  that kind in `SKILL_DIR/recipe/CARDS.md` (skeletons of viral shorts, 1M+ views): same shape, new names, new details,
+  new lines. Then wait for their pick («2»). «You choose» = pick yourself, for variety: run `date +%S` and use
+  (seconds ÷ 20, rounded down) to take the kind (0 does, 1 has, 2 wears).
 - «Make me 3 / 5 videos»: different town habits and different hero things for each, one after the other.
 
 ## 3. Write the story
