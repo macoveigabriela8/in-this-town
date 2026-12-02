@@ -1,0 +1,8 @@
+#!/bin/sh
+# Starts the skill with whatever Node this computer has: its own (18+) or the private copy the installer brought.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+NODE="$(command -v node 2>/dev/null)"
+if [ -n "$NODE" ] && [ "$("$NODE" -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 18 ] 2>/dev/null; then :;
+elif [ -x "$HOME/.in-this-town/node/bin/node" ]; then NODE="$HOME/.in-this-town/node/bin/node"; PATH="$HOME/.in-this-town/node/bin:$PATH"; export PATH;
+else echo "No Node found. Run the installer again (install.sh): it brings its own Node."; exit 1; fi
+exec "$NODE" "$DIR/town.mjs" "$@"

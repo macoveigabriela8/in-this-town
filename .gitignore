@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+.browser/
+town-videos/
+tools/out/
+*.mp4
+*.wav
+.DS_Store

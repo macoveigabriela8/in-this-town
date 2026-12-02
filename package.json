@@ -1,0 +1,16 @@
+{
+  "name": "in-this-town",
+  "version": "0.1.0",
+  "description": "Make 'In this town, everybody X except me' story shorts with three.js, from one sentence.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "three": "0.187.0",
+    "puppeteer-core": "25.19.0",
+    "@puppeteer/browsers": "3.3.0",
+    "kokoro-js": "1.2.1",
+    "ffmpeg-static": "5.3.0"
+  }
+}

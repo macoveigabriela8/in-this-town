@@ -1,0 +1,47 @@
+# in-this-town
+
+**The AI writes a 30-line story, then directs the film from preview sheets. The skill drafts, checks and films it.**
+
+Give it one town rule, «In this town, everybody X except me», and you get a finished vertical story short:
+a kid tells it, a blocky 3D night town plays it out, one word on screen at a time, music and sound effects,
+75-120 seconds, 1080x1920. About 10 minutes per video with the AI's look-and-fix pass, on your own computer, free.
+
+- **A story test before anything is drawn.** 12 checks taken from the 12 biggest In This Town shorts (2M-37M views):
+  the hook, the town's examples, the nickname, the planted habit, the turn, the callback… A story needs 11 to be filmed.
+- **A draft in seconds, then the AI's eyes.** The code drafts every shot from the story (words act: «laughed» turns the
+  crowd, «rain» makes it rain, a name brings that person on screen) into `shots.json`, one line per shot. Numbered
+  preview sheets show every shot; automatic checks flag bodies inside things, blocked or cut faces, captions on faces,
+  black frames and lines that name someone who is not on screen. The AI fixes the failing lines, looks again, then films.
+- **Light on the AI.** The AI edits small data files (a story and a shot list), never 3D code, so a small or free model
+  can direct it too.
+- **Installs itself.** Download the zip and tell your AI «install this skill», on Mac or Windows. No Python, no
+  ffmpeg, no admin password, no keys.
+
+## Install
+1. Download the zip (on GitHub: **Code → Download ZIP**).
+2. Open your AI app (Claude Code or Antigravity) and say: **«Install this skill: <the zip>»** (drag the zip in, or give
+   its path).
+3. When it says ALL SET (1-3 minutes, once: it fetches the free voice), start a new chat and say:
+   **«Make me an In this town short.»** It offers 3 ideas, or give it your own rule.
+
+**For the AI doing the install:** unzip it anywhere, then run the installer inside it, with no arguments:
+`bash install.sh` on Mac / Linux, `powershell -ExecutionPolicy Bypass -File install.ps1` on Windows. It copies the skill
+into the skills folders of Claude Code and Antigravity, brings a private Node if the computer has none (no admin needed),
+installs the packages, the free voice and a browser if Chrome or Edge is missing, and ends with ALL SET.
+
+Without downloading anything first, one line does the same:
+Mac / Linux `curl -fsSL https://raw.githubusercontent.com/macoveigabriela8/in-this-town/main/install.sh | bash` ·
+Windows (PowerShell) `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/macoveigabriela8/in-this-town/main/install.ps1)))`
+
+## Under the hood
+1. `story.json`: the story, one line per beat (the recipe and what the town can draw: `recipe/STORY.md`).
+2. `town check story.json`: the 12-check story test.
+3. `town shots story.json`: free local voice → the drafted shot list `shots.json` + numbered preview sheets with flags.
+4. The AI fixes the failing shots (`recipe/SHOTS.md`), then `town look story.json 4 9 12` re-checks and shows 4 moments of each.
+5. `town make story.json`: films shots.json as written → music + sound effects → MP4 + final sheets.
+
+Commands: `setup` · `check` · `pieces` · `shots` · `look` · `make` · `demo` (the built-in example).
+
+## Credits
+Font: Luckiest Guy by Astigmatic (Apache 2.0, from Google Fonts, `assets/fonts/`). Voice: Kokoro-82M (Apache 2.0)
+via kokoro-js. 3D: three.js (MIT). Packages listed in package.json keep their own licenses.
