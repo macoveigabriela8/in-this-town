@@ -104,7 +104,9 @@ function placePieces(shot, set, placed, t) {
         const fly = flies ? 3.2 + Math.sin(t * 2.4) * 0.25 : 0;
         const halfW = (piecePools.get(pc.name).halfW ?? spec.size * 0.5) * (pc.scale || 1), off = 0.9 + halfW + 0.25;
         const solids = solidsNow(set, shot);
-        const spotFor = (sd) => a.root.position.clone().addScaledVector(camR, off * sd).addScaledVector(camF, 0.5 + halfW * 0.3).add(v3(0, fly, 0));
+        // the star of the shot (the line names it) stands level with its owner, not behind: it reads as big as the words say
+        const depth = pc.star ? -0.3 : 0.5 + halfW * 0.3;
+        const spotFor = (sd) => a.root.position.clone().addScaledVector(camR, off * sd).addScaledVector(camF, depth).add(v3(0, fly, 0));
         const first = pc.side || (a.root.position.clone().project(camera).x > 0.1 ? -1 : 1);
         // never inside a wall, never within 3.5 m of the lens, never inside a person (its owner included)
         const people = [...Object.values(placed), ...crowdShown].filter((o) => o.kind === "person" && o.root.visible && o !== a).map((o) => o.root.position);
@@ -256,6 +258,9 @@ function clearSight(k) {
 function frameTrouble(shot) {
   const on = shot.cam?.on?.[0], a = on && lastPlaced[on]; if (!a || a.kind !== "person") return false;
   const h = headPoint(a).project(camera), feet = a.root.position.clone().project(camera);
+  // when the story's piece is the star (a dragon bigger than a house), the person may be small and off-centre: only a
+  // face off the screen is trouble
+  if (shot.pieces?.some((q) => q.star)) return h.z > 1 || Math.abs(h.x) > 0.95 || h.y > 0.95 || h.y < -0.95;
   if (h.z > 1 || Math.abs(h.x) > 0.75 || h.y > 0.9 || h.y < -0.8) return true;
   return !["wide", "crowd", "top", "insert", "piece", "group"].includes(shot.cam.frame) && Math.abs(h.y - feet.y) < 0.2;
 }
@@ -329,13 +334,14 @@ function faceList() {
   return out;
 }
 // where the caption word goes: the first band (lower third first) that covers no face big enough to notice
-const CAP_H = 0.045;
+const CAP_H = 0.03;
 const BANDS = { top: 0.18, upper: 0.3, middle: 0.5, lower: 0.665, bottom: 0.88 };
 function captionPlace(word, halfW = 0.3) {
   const faces = faceList().filter((f) => f.bot - f.top > 0.025);
   const hits = (y) => faces.filter((f) => !(y + CAP_H < f.top - 0.01 || y - CAP_H > f.bot + 0.01) && Math.abs(f.x - 0.5) < halfW + f.hw);
   const pref = BANDS[lastShot?.caption] ?? (lastShot?.cam?.frame === "crowd" ? 0.88 : null);
-  const bands = [...(pref ? [pref] : []), word.y || 0.665, 0.8, 0.88, 0.3, 0.5, 0.18, 0.94];
+  // low on the screen first (like the viral originals), then higher only to keep clear of a face
+  const bands = [...(pref ? [pref] : []), word.y || 0.82, 0.88, 0.76, 0.68, 0.3, 0.18, 0.94];
   for (const y of bands) if (!hits(y).length) return { y };
   // no free band: never the main person's face, then the smallest faces
   const main = lastShot?.cam?.on?.[0];
@@ -416,6 +422,12 @@ function inspect(k) {
           if (Math.hypot(qx - p.x, qz - p.z) < 0.7 && qy > p.y + 0.4 && qy < p.y + 4.8 * o.root.scale.y) add("blocked", `${o.id?.startsWith("crowd") ? "a crowd person" : o.id} stands in front of ${onId}'s face`, t);
         }
       }
+    }
+    // the thing the words name (the star of the shot) must be ON the screen, not out of frame or hidden
+    for (const pc of (shot.pieces || []).filter((q) => q.star)) {
+      const pool = piecePools.get(pc.name);
+      const seenIt = pool && pool.items.some((P) => { if (!P.root.visible) return false; const c = new THREE.Box3().setFromObject(P.root).getCenter(new THREE.Vector3()).project(camera); return c.z < 1 && Math.abs(c.x) < 0.85 && Math.abs(c.y) < 0.85; });
+      if (!seenIt) add("piece", `the ${pc.name} the words name is not on screen (show it: frame full or wide, or flip the side)`, t);
     }
     // the story's pieces: never over a face, never through a body
     const pieceBoxes = [];
@@ -512,6 +524,7 @@ function drawFrame(i) {
   // camera
   frameCamera(shot, set, placed, lt, u, dur);
   placePieces(shot, set, placed, t);          // again, now that the camera has moved: companions keep clear of the lens
+  placeSign(shot, placed);
   // a walk never goes through a lamp pole or a tree: the ones on a walker's path step aside for the whole shot
   for (const A of shot.actors || []) {
     if (!A.to || !set.occluders) continue;
@@ -528,6 +541,7 @@ function drawFrame(i) {
 
   renderer.render(scene, camera);
   ctx.drawImage(renderer.domElement, 0, 0);
+  if (shot.look === "cctv") cctv(t);
   if (measuring) {          // the shot check: how bright is the picture itself (before any caption)?
     tinyCtx.drawImage(renderer.domElement, 0, 0, 27, 48);
     const px = tinyCtx.getImageData(0, 0, 27, 48).data; let sum = 0;
@@ -897,20 +911,61 @@ function wordAt(t) {
 }
 function sticker(i) {
   if (stickers.has(i)) return stickers.get(i);
-  const word = PLAN.captions[i], em = word.size || 136;
+  const cap = PLAN.captions[i], em = cap.size || 72;
+  const words = cap.words || [{ text: cap.text, hl: cap.hl }];
   const pic = document.createElement("canvas"), p = pic.getContext("2d");
   p.font = `${em}px ${FONT}`;
-  const textW = p.measureText(word.text).width;
-  pic.width = Math.ceil(textW + em * 0.8); pic.height = Math.ceil(em * 1.7);
-  p.font = `${em}px ${FONT}`; p.textAlign = "center"; p.textBaseline = "middle"; p.lineJoin = "round";
-  const x = pic.width / 2, y = pic.height / 2;
-  p.lineWidth = em * 0.26; p.strokeStyle = p.fillStyle = "#24104a"; p.strokeText(word.text, x, y + em * 0.07); p.fillText(word.text, x, y + em * 0.07);
-  p.lineWidth = em * 0.17; p.strokeStyle = "#5b2fc0"; p.strokeText(word.text, x, y);
-  p.fillStyle = word.hl ? "#ffc531" : "#fffaf0"; p.fillText(word.text, x, y);
-  const made = { pic, fit: Math.min(1, (W * 0.78) / textW) };
+  const space = p.measureText(" ").width, widths = words.map((w) => p.measureText(w.text).width);
+  const textW = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
+  pic.width = Math.ceil(textW + em * 0.6); pic.height = Math.ceil(em * 1.5);
+  p.font = `${em}px ${FONT}`; p.textAlign = "left"; p.textBaseline = "middle"; p.lineJoin = "round";
+  // a phrase in white with a dark outline (names and numbers in gold), slim enough to leave the picture alone
+  let x = (pic.width - textW) / 2; const y = pic.height / 2;
+  words.forEach((w, k) => {
+    p.lineWidth = em * 0.2; p.strokeStyle = "#1a0f33"; p.strokeText(w.text, x, y + em * 0.04);
+    p.fillStyle = w.hl ? "#ffc531" : "#fffaf0"; p.fillText(w.text, x, y);
+    x += widths[k] + space;
+  });
+  const made = { pic, fit: Math.min(1, (W * 0.9) / pic.width) };
   stickers.set(i, made);
   if (stickers.size > 48) stickers.delete(stickers.keys().next().value);
   return made;
+}
+// a sign in the world with the story's own words (the nickname on a poster, the event's banner): one board behind the
+// shot's main subject, facing the camera, a little to the side and above the head so it never covers a face
+const signTexes = new Map(); let signMesh = null;
+function placeSign(shot, placed) {
+  if (!signMesh) { signMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.7), new THREE.MeshBasicMaterial({ transparent: true })); scene.add(signMesh); }
+  const a = placed[shot.cam?.on?.[0]];
+  if (!shot.sign || !a) { signMesh.visible = false; return; }
+  const text = String(shot.sign).toUpperCase().slice(0, 22);
+  if (!signTexes.has(text)) {
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 380; const g = c.getContext("2d");
+    g.fillStyle = "#3a2410"; g.fillRect(0, 0, 1024, 380);
+    g.fillStyle = "#ffd35c"; g.fillRect(16, 16, 992, 348);
+    let size = 190; g.font = `${size}px ${FONT}`; while (g.measureText(text).width > 920 && size > 60) { size -= 8; g.font = `${size}px ${FONT}`; }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#24104a"; g.fillText(text, 512, 200);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; signTexes.set(text, tex);
+  }
+  signMesh.material.map = signTexes.get(text); signMesh.material.needsUpdate = true;
+  const p = a.root.position.clone(), toCam = camera.position.clone().sub(p).setY(0).normalize();
+  const right = new THREE.Vector3(toCam.z, 0, -toCam.x);
+  signMesh.position.copy(p).addScaledVector(toCam, -2.6).addScaledVector(right, 2.0).add(new THREE.Vector3(0, 6.3 * a.root.scale.y, 0));
+  signMesh.lookAt(camera.position); signMesh.rotateZ(-0.05); signMesh.visible = true;
+}
+// a security-camera view of the shot (a night or secret moment): black and white, scan lines, CAM 01, a blinking REC
+function cctv(t) {
+  ctx.save(); ctx.filter = "grayscale(1) contrast(1.3) brightness(1.15)"; ctx.drawImage(renderer.domElement, 0, 0); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.1; ctx.fillStyle = "#000"; for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 2); ctx.restore();
+  ctx.save(); ctx.font = "bold 44px monospace"; ctx.fillStyle = "#f2f2f2"; ctx.textBaseline = "top";
+  ctx.fillText("CAM 01", 60, 120);
+  if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = "#ff2b2b"; ctx.beginPath(); ctx.arc(W - 230, 142, 16, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = "#f2f2f2"; ctx.fillText("REC", W - 200, 120);
+  const sec = 23 * 3600 + 58 * 60 + 12 + Math.floor(t), hh = String(Math.floor(sec / 3600) % 24).padStart(2, "0"), mm = String(Math.floor(sec / 60) % 60).padStart(2, "0"), ss = String(sec % 60).padStart(2, "0");
+  ctx.fillText(`${hh}:${mm}:${ss}`, 60, 180);
+  ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 5; const m = 40, L = 90;
+  for (const [x, y, dx, dy] of [[m, m + 60, 1, 1], [W - m, m + 60, -1, 1], [m, H - m - 260, 1, -1], [W - m, H - m - 260, -1, -1]]) { ctx.beginPath(); ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y); ctx.stroke(); }
+  ctx.restore();
 }
 function drawCaption(t) {
   const i = wordAt(t);
@@ -922,10 +977,9 @@ function drawCaption(t) {
   // never on a face: if the shot's main person has their face in the caption's band, the word moves below or above it
   // every face on screen counts (the main person, the others, the crowd): the word takes the first band with no face
   const capY = captionPlace(word, (pic.width * fit) / W / 2).y;
-  const pop = 0.62 + 0.38 * (1 + 2.4 * v * v * v + 1.4 * v * v);     // grows past full size, then settles
+  const pop = 0.9 + 0.1 * (1 + 2.4 * v * v * v + 1.4 * v * v);       // a small settle, no jump
   ctx.save();
-  ctx.translate(W / 2, H * capY + (1 - u) * 22);
-  ctx.rotate(((i % 3) - 1) * 0.035);
+  ctx.translate(W / 2, H * capY + (1 - u) * 8);
   ctx.scale(fit * pop, fit * pop);
   ctx.drawImage(pic, -pic.width / 2, -pic.height / 2);
   ctx.restore();

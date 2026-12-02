@@ -3,8 +3,9 @@
 **The AI writes a 30-line story, then directs the film from preview sheets. The skill drafts, checks and films it.**
 
 Give it one town rule, «In this town, everybody X except me», and you get a finished vertical story short:
-a kid tells it, a blocky 3D night town plays it out, one word on screen at a time, music and sound effects,
-75-120 seconds, 1080x1920. About 10 minutes per video with the AI's look-and-fix pass, on your own computer, free.
+a kid tells it, a blocky 3D night town plays it out, short captions at the bottom, music and sound effects,
+75-120 seconds, 1080x1920. About 10 minutes per video with the AI's look-and-fix pass. The voice, the 3D town and the filming run on your
+computer at no extra cost; the AI that writes and directs uses your AI app's plan (and the internet).
 
 - **A story test before anything is drawn.** 12 checks taken from the 12 biggest In This Town shorts (2M-37M views):
   the hook, the town's examples, the nickname, the planted habit, the turn, the callback… A story needs 11 to be filmed.

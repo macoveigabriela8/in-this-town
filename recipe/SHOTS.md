@@ -39,9 +39,15 @@ To edit a shot, replace its whole line. Keep it valid JSON (one line, commas bet
 | `fx` | effects | `[{"kind":"rain","on":"<id>"}]`: confetti zzz notes sparkle hearts sweat rain snow bugs glow |
 | `caption` | where the words sit in this shot | top · upper · middle · lower · bottom (leave it out = the first band with no face) |
 | `score` | the scoreboard (venue) | `{"home":3,"guest":4}` |
+| `sign` | the story's own words in the world: a board behind the main person, above their head | `"WALKING MAYA"`, `"DRAGON CUP"` (1-3 words: a name, a nickname, an event, a number) |
+| `look` | a different kind of picture | `"cctv"`: a security-camera view (black and white, CAM 01, REC) for a night or secret moment |
 
 ## The look: what fails (the 2-second test on every picture)
 In two seconds a stranger must see who or what the words are about, and nothing must look broken:
+0. **Show what is said** (first and most important): the thing the words name is the STAR of the picture, big and
+   clear («the baker's dragon is as big as a bus» = a dragon as big as a bus, not the baker's face). A face close-up
+   is right only for a feeling («I cried», «she smiled»). Every line looks different from the one before: another
+   place, frame or side. The viral originals change the picture on every line; a row of look-alike shots fails.
 1. **Missing**: the person, pet, piece, place or weather the line names is not in the picture (flag `missing`).
 2. **Bodies**: a person inside a wall, car, fence, furniture or another person; feet sunk in or floating (flag `inside`).
 3. **Faces**: a face cut by the frame edge, too small, or covered by a pole, a hand, a piece, another body or a caption word (flags `cut`, `blocked`, `piece`, `caption`).
@@ -54,6 +60,7 @@ problem in none of its 4 moments (a «blocked» flag can be a net, a goal frame 
 ## Fixes (do the first one that fits)
 | problem | edit |
 |---|---|
+| the line names the story's piece but the shot is a face (or the piece is small or off screen) | `cam.frame` full (a huge one: `cam.dist` 1.6), keep the piece in `pieces` with `"star": true`; a size word sets `"scale"` (tiny 0.5, size of a bus 1.9, bigger than a house 3) |
 | a pole, wall, hand or body covers the face | `cam.side` → the other value; still covered → another `cam.frame` (full ↔ medium ↔ low) |
 | face cut by the edge, subject too small | `cam.frame` medium or full; `extreme` → `close`; `cam.dist` 1.2 |
 | caption on a face | `"caption":"bottom"` (or `"top"`); still on a face → a wider frame |

@@ -1,6 +1,6 @@
 ---
 name: in-this-town
-description: Turns one town rule into a finished vertical story short, «In this town, everybody X except me» (blocky 3D night town, a kid tells it, one word on screen at a time, music, 75-120 s, 1080x1920 MP4), free and offline after setup. Use when the user mentions "in this town", "everybody … except me", an In This Town story short, or asks for a short/video with a town rule. Also when they just say "make me an In this town short" with no rule (offer 3 ideas).
+description: Turns one town rule into a finished vertical story short, «In this town, everybody X except me» (blocky 3D night town, a kid tells it, short captions at the bottom, music, 75-120 s, 1080x1920 MP4). The voice, 3D town and filming run on the computer at no extra cost. Use when the user mentions "in this town", "everybody … except me", an In This Town story short, or asks for a short/video with a town rule. Also when they just say "make me an In this town short" with no rule (offer 3 ideas).
 ---
 
 # In this town (everybody X except me)
